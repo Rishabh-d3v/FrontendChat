@@ -9,7 +9,7 @@ export default function findDiff(oldText,newText1){
             oldend--;
             newend--;
         }
-        let delete_count=oldend-start+1
+        let delete_count=Math.max(0,oldend-start+1)
         let newText=newText1.substring(start,newend+1)
         return{
             newText,

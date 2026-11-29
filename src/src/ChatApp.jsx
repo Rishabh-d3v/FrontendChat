@@ -11,7 +11,8 @@ import FriendsList from './FriendsList';
 import Collab from './Collab';
 import findDiff from './FindDiff';
 import Yditor from './Yditor';
-import CrdtEditor from './CrdtEditor';
+import CrdtEditor, { CRDT_DOC_ID } from './CrdtEditor';
+import RagAssistant from './RagAssistant';
 
 export default function ChatApp() {
   const [username, setUsername] = useState('');
@@ -30,6 +31,7 @@ export default function ChatApp() {
   const [groupMessages, setGroupMessages] = useState([]);
   
   const messagesEndRef = useRef(null);
+  const crdtTextRef = useRef('');
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -491,6 +493,7 @@ export default function ChatApp() {
       case 'collab3':
         return<CrdtEditor
         stompClient={stompClient}
+        textRef={crdtTextRef}
         />
     }
   }
@@ -514,6 +517,17 @@ export default function ChatApp() {
       <div className="chat-wrapper">
         {renderchat()}
       </div>
+
+      {/* AI ASSISTANT (RAG) */}
+      <RagAssistant
+        activeTab={activeTab}
+        userChat={userChat}
+        joinedRoom={joinedRoom}
+        crdtTextRef={crdtTextRef}
+        crdtDocId={CRDT_DOC_ID}
+        sendPrivateMessage={sendPrivateMessage}
+        sendGroupMessage={sendGroupMessage}
+      />
     </div>
   );
 }

@@ -5,10 +5,9 @@ import './yjs.css'
 
 const DOC_ID = 'raw-crdt-1'
 
-const encode = (update) => Array.from(new TextEncoder().encode(JSON.stringify(update)))
-const decode = (bytes) => JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)))
+export const CRDT_DOC_ID = DOC_ID
 
-export default function CrdtEditor({ stompClient }) {
+export default function CrdtEditor({ stompClient, textRef }) {
   const docRef = useRef(null)
   if (docRef.current === null) {
     console.log('Creating new TextCRDT instance')
@@ -22,6 +21,11 @@ export default function CrdtEditor({ stompClient }) {
   const sendRef = useRef(null)
   const savedCaret = useRef(null)
 
+  // expose the current document text to the AI assistant
+  useEffect(() => {
+    if (textRef) textRef.current = text
+  }, [text, textRef])
+
   useEffect(() => {
     if (!stompClient || !stompClient.connected) return
     const clientId = String(doc.clientId)
@@ -29,7 +33,7 @@ export default function CrdtEditor({ stompClient }) {
     const send = (type, update) =>
       stompClient.publish({
         destination: `/chat/edit/${DOC_ID}`,
-        body: JSON.stringify({ type, data: update ? encode(update) : [], clientId }),
+        body: JSON.stringify({ type, data: update ?? null, clientId }),
       })
 
     const sub = stompClient.subscribe(`/topic/yjs/${DOC_ID}`, (message) => {
@@ -44,7 +48,7 @@ export default function CrdtEditor({ stompClient }) {
             end: doc.relativePosition(el.selectionEnd),
           }
         }
-        doc.applyUpdate(decode(msg.data))
+        doc.applyUpdate(msg.data)
         setText(doc.toString())
       }
       if (msg.type === 'sync-request') {

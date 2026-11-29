@@ -1,0 +1,240 @@
+/* Floating AI assistant (RAG) */
+
+.rag-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: background var(--transition), transform 0.1s ease;
+}
+.rag-fab:hover { background: var(--accent-hover); }
+.rag-fab:active { transform: translateY(1px); }
+
+.rag-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 32px));
+  height: min(640px, calc(100vh - 48px));
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  font-family: var(--font-ui);
+}
+
+.rag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.rag-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.rag-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.rag-icon-btn:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.rag-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.rag-field {
+  display: flex;
+  flex: 1 1 150px;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.rag-field select,
+.rag-field input {
+  padding: 7px 9px;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.rag-field select:focus,
+.rag-field input:focus,
+.rag-input textarea:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.rag-hint {
+  flex: 1 1 150px;
+  align-self: flex-end;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+
+.rag-modes {
+  display: flex;
+  width: 100%;
+  padding: 3px;
+  gap: 3px;
+  background: var(--surface-3);
+  border-radius: var(--radius-sm);
+}
+.rag-mode {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--radius-sm) - 2px);
+  cursor: pointer;
+}
+.rag-mode.active {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.rag-answers {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rag-empty {
+  margin: auto 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+.rag-item {
+  padding: 10px 12px;
+  background: var(--bubble-received);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.rag-meta {
+  margin-bottom: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.rag-question {
+  margin-bottom: 8px;
+  padding-left: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-left: 2px solid var(--accent);
+}
+.rag-answer {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.rag-note {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+.rag-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.rag-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.rag-spin { animation: rag-spin 1s linear infinite; }
+@keyframes rag-spin { to { transform: rotate(360deg); } }
+
+.rag-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.rag-error {
+  width: 100%;
+  padding: 6px 9px;
+  font-size: 0.8rem;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: var(--radius-sm);
+}
+.rag-input textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  resize: none;
+}
+.rag-submit {
+  align-self: stretch;
+  padding: 0 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.rag-submit:hover:not(:disabled) { background: var(--accent-hover); }
+.rag-submit:disabled { opacity: 0.6; cursor: default; }
